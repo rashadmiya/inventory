@@ -16,22 +16,22 @@ services:
       - proxy-network
 
   frontend:
-    build:
-      context: ../frontend
-      dockerfile: Dockerfile
-      args:
-        VITE_API_URL: ${VITE_API_URL}
+  build:
+    context: ../frontend
+    dockerfile: Dockerfile
+    args:
+      VITE_API_URL: ${VITE_API_URL}
 
-    container_name: inventory-frontend
+  container_name: inventory-frontend
 
-    restart: unless-stopped
+  restart: unless-stopped
 
-    depends_on:
-      - backend
+  depends_on:
+    - backend
 
-    networks:
-      - proxy-network
+  environment:
+    BACKEND_HOST: ${BACKEND_HOST}
+    BACKEND_PORT: ${BACKEND_PORT}
 
-networks:
-  proxy-network:
-    external: true
+  networks:
+    - proxy-network
