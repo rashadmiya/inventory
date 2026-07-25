@@ -1,0 +1,37 @@
+services:
+
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+
+    container_name: inventory-backend
+
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    networks:
+      - proxy-network
+
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: ${VITE_API_URL}
+
+    container_name: inventory-frontend
+
+    restart: unless-stopped
+
+    depends_on:
+      - backend
+
+    networks:
+      - proxy-network
+
+networks:
+  proxy-network:
+    external: true
